@@ -1,34 +1,34 @@
-import type { RepoGuardConfig } from './config.js';
+import type { FeShieldConfig } from './config.js';
 import type { ModuleRecord, RepoIndex } from '../context/types.js';
 
 export type Severity = 'error' | 'warning' | 'info';
 export type Confidence = 'high' | 'medium' | 'low';
 
 export type RuleId =
-  | 'RG001'
-  | 'RG002'
-  | 'RG003'
-  | 'RG004'
-  | 'RG005'
-  | 'RG006'
-  | 'RG007'
-  | 'RG008'
-  | 'RG009'
-  | 'RG010'
-  | 'RG011'
-  | 'RG012'
-  | 'RG013'
-  | 'RG014'
-  | 'RG015'
-  | 'RG016'
-  | 'RG017'
-  | 'RG018'
-  | 'RG019'
-  | 'RG020'
-  | 'RG021'
-  | 'RG022'
-  | 'RG023'
-  | 'RG024';
+  | 'FS001'
+  | 'FS002'
+  | 'FS003'
+  | 'FS004'
+  | 'FS005'
+  | 'FS006'
+  | 'FS007'
+  | 'FS008'
+  | 'FS009'
+  | 'FS010'
+  | 'FS011'
+  | 'FS012'
+  | 'FS013'
+  | 'FS014'
+  | 'FS015'
+  | 'FS016'
+  | 'FS017'
+  | 'FS018'
+  | 'FS019'
+  | 'FS020'
+  | 'FS021'
+  | 'FS022'
+  | 'FS023'
+  | 'FS024';
 
 export type Category =
   | 'architecture'
@@ -145,7 +145,7 @@ export type AnalysisMode = 'changed-files' | 'all-files';
 
 /** Read-only view handed to rules. */
 export interface RuleContext {
-  config: RepoGuardConfig;
+  config: FeShieldConfig;
   mode: AnalysisMode;
   /** Index of the trusted base snapshot (in all-files mode: of the analysed snapshot). */
   index: RepoIndex;
@@ -192,7 +192,7 @@ export interface GateResult {
 }
 
 export interface Report {
-  tool: { name: 'repoguard'; version: string };
+  tool: { name: 'feshield'; version: string };
   base: string;
   head: string;
   mergeBase: string;

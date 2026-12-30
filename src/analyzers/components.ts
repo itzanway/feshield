@@ -40,11 +40,11 @@ function importedLocalPaths(file: FileUnderCheck, ctx: RuleContext): Set<string>
 }
 
 // ---------------------------------------------------------------------------------------------
-// RG002: existing component / hook / utility not reused
+// FS002: existing component / hook / utility not reused
 // ---------------------------------------------------------------------------------------------
 
 const reuse: Rule = {
-  meta: RULE_CATALOG.RG002,
+  meta: RULE_CATALOG.FS002,
   appliesTo: (p) => isScriptFile(p) && !isTestLike(p),
   checkFile(file, ctx) {
     if (file.isBaseline) return [];
@@ -100,7 +100,7 @@ const reuse: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG022: wrappers that add nothing
+// FS022: wrappers that add nothing
 // ---------------------------------------------------------------------------------------------
 
 function singleReturnedExpression(fn: ts.SignatureDeclaration & { body?: ts.ConciseBody }): ts.Expression | undefined {
@@ -119,7 +119,7 @@ function unwrapParens(e: ts.Expression | undefined): ts.Expression | undefined {
 }
 
 const needlessAbstraction: Rule = {
-  meta: RULE_CATALOG.RG022,
+  meta: RULE_CATALOG.FS022,
   appliesTo: (p) => isScriptFile(p) && !isTestLike(p),
   checkFile(file) {
     if (file.isBaseline) return [];
@@ -188,7 +188,7 @@ const needlessAbstraction: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG024: accessibility and UI consistency
+// FS024: accessibility and UI consistency
 // ---------------------------------------------------------------------------------------------
 
 const NON_INTERACTIVE = new Set([
@@ -288,7 +288,7 @@ function uiMappings(ctx: RuleContext): Map<string, UiMapping> {
 }
 
 const accessibility: Rule = {
-  meta: RULE_CATALOG.RG024,
+  meta: RULE_CATALOG.FS024,
   appliesTo: (p) => isScriptFile(p) && isJsxFile(p),
   checkFile(file, ctx) {
     const sf = sourceOf(file);

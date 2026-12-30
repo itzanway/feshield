@@ -15,31 +15,31 @@ describe('vibe-coded pull request against a well-structured repository', () => {
     const report = await check(BASE, (repo) => overlay(repo, PR));
     expect(ruleIds(report)).toEqual(
       expect.arrayContaining([
-        'RG002',
-        'RG003',
-        'RG004',
-        'RG006',
-        'RG008',
-        'RG010',
-        'RG011',
-        'RG012',
-        'RG015',
-        'RG016',
-        'RG017',
-        'RG018',
-        'RG019',
-        'RG020',
-        'RG021',
-        'RG023',
-        'RG024',
+        'FS002',
+        'FS003',
+        'FS004',
+        'FS006',
+        'FS008',
+        'FS010',
+        'FS011',
+        'FS012',
+        'FS015',
+        'FS016',
+        'FS017',
+        'FS018',
+        'FS019',
+        'FS020',
+        'FS021',
+        'FS023',
+        'FS024',
       ]),
     );
     expect(report.gate.status).toBe('fail');
     expect(report.incomplete).toBe(false);
     // Findings derived from the repository cite real baseline files.
-    const reuse = byRule(report, 'RG002')[0]!;
+    const reuse = byRule(report, 'FS002')[0]!;
     expect(reuse.message).toContain('src/components/Dropdown/Dropdown.tsx');
-    const dup = byRule(report, 'RG004')[0]!;
+    const dup = byRule(report, 'FS004')[0]!;
     expect(dup.file).toBe('src/lib/money.ts');
     expect(dup.message).toContain('formatCurrency (src/utils/formatCurrency.ts:1)');
     for (const f of report.findings) {
@@ -76,7 +76,7 @@ describe('vibe-coded pull request against a well-structured repository', () => {
     });
     const key = (r: typeof first) =>
       r.findings
-        .filter((f) => f.file === 'src/features/orders/OrdersDashboard.tsx' && f.ruleId !== 'RG008')
+        .filter((f) => f.file === 'src/features/orders/OrdersDashboard.tsx' && f.ruleId !== 'FS008')
         .map((f) => f.fingerprint)
         .sort();
     expect(key(second)).toEqual(key(first));
@@ -101,11 +101,11 @@ describe('modes and failure handling', () => {
     try {
       const report = await run({ cwd: repo.dir, mode: 'all-files', noCache: true });
       expect(report.mode).toBe('all-files');
-      const inline = byRule(report, 'RG003');
+      const inline = byRule(report, 'FS003');
       expect(inline.map((f) => f.file)).toEqual(['src/legacy/LegacyBanner.tsx']);
-      expect(byRule(report, 'RG014').map((f) => f.file)).toEqual(['src/legacy/LegacyBanner.tsx']);
-      expect(byRule(report, 'RG010')).toEqual([]);
-      expect(byRule(report, 'RG013')).toEqual([]);
+      expect(byRule(report, 'FS014').map((f) => f.file)).toEqual(['src/legacy/LegacyBanner.tsx']);
+      expect(byRule(report, 'FS010')).toEqual([]);
+      expect(byRule(report, 'FS013')).toEqual([]);
     } finally {
       repo.cleanup();
     }
@@ -116,7 +116,7 @@ describe('modes and failure handling', () => {
     try {
       writeFileSync(path.join(repo.dir, 'src/utils/debug.ts'), "export const trace = () => console.log('x');\n");
       const report = await run({ cwd: repo.dir, base: 'main', head: 'WORKTREE', noCache: true });
-      expect(byRule(report, 'RG018').map((f) => f.file)).toEqual(['src/utils/debug.ts']);
+      expect(byRule(report, 'FS018').map((f) => f.file)).toEqual(['src/utils/debug.ts']);
     } finally {
       repo.cleanup();
     }
@@ -145,7 +145,7 @@ describe('modes and failure handling', () => {
       const a = await run({ cwd: repo.dir, base: 'main' });
       const b = await run({ cwd: repo.dir, base: 'main' });
       expect(b.findings.map((f) => f.fingerprint)).toEqual(a.findings.map((f) => f.fingerprint));
-      expect(sh(repo.dir, 'ls', ['.repoguard-cache']).trim()).toMatch(/^index-[0-9a-f]{40}-[0-9a-f]{16}\.json$/);
+      expect(sh(repo.dir, 'ls', ['.feshield-cache']).trim()).toMatch(/^index-[0-9a-f]{40}-[0-9a-f]{16}\.json$/);
     } finally {
       repo.cleanup();
     }
@@ -158,7 +158,7 @@ describe('command line', () => {
   let repoCleanup: () => void;
   const stdout: string[] = [];
   beforeEach(() => {
-    out = mkdtempSync(path.join(os.tmpdir(), 'repoguard-out-'));
+    out = mkdtempSync(path.join(os.tmpdir(), 'feshield-out-'));
     const repo = createRepo(BASE);
     overlay(repo, PR);
     repo.commit('pr');
@@ -179,28 +179,28 @@ describe('command line', () => {
   it('exits 1 on a failed gate and writes JSON, SARIF and Markdown', async () => {
     const code = await main(['check', '--base', 'main', '--no-cache', '--format', 'json,sarif,markdown', '--output-dir', out]);
     expect(code).toBe(1);
-    const json = JSON.parse(readFileSync(path.join(out, 'repoguard.json'), 'utf8'));
+    const json = JSON.parse(readFileSync(path.join(out, 'feshield.json'), 'utf8'));
     expect(json.gate.status).toBe('fail');
-    const sarif = JSON.parse(readFileSync(path.join(out, 'repoguard.sarif'), 'utf8'));
+    const sarif = JSON.parse(readFileSync(path.join(out, 'feshield.sarif'), 'utf8'));
     expect(sarif.version).toBe('2.1.0');
     expect(sarif.runs[0].tool.driver.rules).toHaveLength(24);
     expect(sarif.runs[0].results.length).toBe(json.findings.length);
-    expect(sarif.runs[0].results[0].partialFingerprints['repoguard/v1']).toMatch(/^[0-9a-f]{20}$/);
-    expect(readFileSync(path.join(out, 'repoguard.md'), 'utf8')).toMatch(/RepoGuard: FAIL/);
+    expect(sarif.runs[0].results[0].partialFingerprints['feshield/v1']).toMatch(/^[0-9a-f]{20}$/);
+    expect(readFileSync(path.join(out, 'feshield.md'), 'utf8')).toMatch(/FeShield: FAIL/);
   });
 
   it('emits GitHub annotations', async () => {
     await main(['check', '--base', 'main', '--no-cache', '--format', 'github', '-q']);
-    expect(stdout.join('')).toMatch(/^::error file=src\/components\/CustomDropdown\/CustomDropdown\.tsx,line=8,title=RG003 inline-styles::/m);
+    expect(stdout.join('')).toMatch(/^::error file=src\/components\/CustomDropdown\/CustomDropdown\.tsx,line=8,title=FS003 inline-styles::/m);
   });
 
   it('exits 2 for configuration errors and unknown rules', async () => {
-    expect(await main(['check', '--base', 'main', '--only', 'RG999'])).toBe(2);
-    writeFileSync(path.join(out, 'bad.yml'), 'version: 1\nrules:\n  RG003: loud\n');
+    expect(await main(['check', '--base', 'main', '--only', 'FS999'])).toBe(2);
+    writeFileSync(path.join(out, 'bad.yml'), 'version: 1\nrules:\n  FS003: loud\n');
     expect(await main(['check', '--base', 'main', '--config', path.join(out, 'bad.yml')])).toBe(2);
   });
 
   it('exits 0 when only advisory findings remain', async () => {
-    expect(await main(['check', '--base', 'main', '--no-cache', '--only', 'RG002,RG016', '-q'])).toBe(0);
+    expect(await main(['check', '--base', 'main', '--no-cache', '--only', 'FS002,FS016', '-q'])).toBe(0);
   });
 });

@@ -9,7 +9,7 @@ import { isGenerated } from '../context/packages.js';
 import type { ModuleRecord, RepoIndex } from '../context/types.js';
 import { ALL_RULES } from '../rules/index.js';
 import { VERSION } from '../version.js';
-import { effectiveRuleSetting, ignoreGlobs, type RepoGuardConfig } from './config.js';
+import { effectiveRuleSetting, ignoreGlobs, type FeShieldConfig } from './config.js';
 import { loadConfig, type ConfigSource } from './config-loader.js';
 import { computeChangedFiles, markAllLinesAdded } from './git-diff.js';
 import { defaultBaseRef, listTree, listWorktree, mergeBase, readBlobs, readWorktreeFiles, repoRoot, resolveCommit } from './git.js';
@@ -68,7 +68,7 @@ function worktreeSource(root: string): FileSource {
   return { id: 'WORKTREE', list: () => listWorktree(root), read: (paths) => readWorktreeFiles(root, paths) };
 }
 
-async function loadIndex(root: string, source: FileSource, config: RepoGuardConfig, opts: RunOptions, log: (m: string) => void): Promise<RepoIndex> {
+async function loadIndex(root: string, source: FileSource, config: FeShieldConfig, opts: RunOptions, log: (m: string) => void): Promise<RepoIndex> {
   const cacheDir = path.resolve(root, config.analysis.cacheDir);
   const cacheable = source.id !== 'WORKTREE' && !opts.noCache;
   const key = indexCacheKey(source.id, config);
@@ -125,7 +125,7 @@ function fingerprintOf(ruleId: string, file: string, key: string, occurrence: nu
   return createHash('sha256').update(`${ruleId}\0${file}\0${key}\0${occurrence}`).digest('hex').slice(0, 20);
 }
 
-function finalise(raw: RawFinding[], rule: Rule, config: RepoGuardConfig): Finding[] {
+function finalise(raw: RawFinding[], rule: Rule, config: FeShieldConfig): Finding[] {
   const setting = effectiveRuleSetting(config, rule.meta.id);
   const occurrences = new Map<string, number>();
   return [...raw]
@@ -175,7 +175,7 @@ interface Diagnostics {
 }
 
 /** Resolves head, base and merge base, then loads configuration from the trusted source. */
-async function resolveRevisionsAndConfig(opts: RunOptions, log: (m: string) => void): Promise<{ rev: Revisions; config: RepoGuardConfig; notes: string[] }> {
+async function resolveRevisionsAndConfig(opts: RunOptions, log: (m: string) => void): Promise<{ rev: Revisions; config: FeShieldConfig; notes: string[] }> {
   const root = repoRoot(opts.cwd);
   const headIsWorktree = (opts.head ?? 'HEAD') === 'WORKTREE';
   const headSha = resolveCommit(root, headIsWorktree ? 'HEAD' : (opts.head ?? 'HEAD'));
@@ -188,7 +188,7 @@ async function resolveRevisionsAndConfig(opts: RunOptions, log: (m: string) => v
   let source: ConfigSource = { kind: 'commit', sha: rev.baseSha };
   if (opts.configPath) source = { kind: 'file', path: path.resolve(opts.cwd, opts.configPath) };
   else if (opts.configFromHead) source = headIsWorktree ? { kind: 'worktree' } : { kind: 'commit', sha: headSha };
-  const loaded = await loadConfig(root, source, opts.orgConfigPath ?? process.env.REPOGUARD_ORG_CONFIG);
+  const loaded = await loadConfig(root, source, opts.orgConfigPath ?? process.env.FESHIELD_ORG_CONFIG);
   log(`configuration: ${loaded.sources.join(' → ') || 'built-in defaults'}`);
   if (!opts.mode) rev.mode = loaded.config.analysis.scope;
   if (rev.mode === 'all-files') {
@@ -207,7 +207,7 @@ function readHead(rev: Revisions, paths: string[]): Promise<Map<string, string>>
 const POLICY_FILE = /(^|\/)(package\.json|tsconfig[\w.-]*\.json|\.github\/workflows\/.+)$/;
 
 /** Lists changed files (or every file in all-files mode) and loads their head and base contents. */
-async function collectChanges(rev: Revisions, config: RepoGuardConfig, snapshot: FileSource, diag: Diagnostics): Promise<ChangedFile[]> {
+async function collectChanges(rev: Revisions, config: FeShieldConfig, snapshot: FileSource, diag: Diagnostics): Promise<ChangedFile[]> {
   const ignored = makeMatcher(ignoreGlobs(config));
   const included = makeMatcher(config.analysis.include);
   const maxBytes = config.analysis.maxFileSizeKb * 1024;
@@ -250,7 +250,7 @@ async function collectChanges(rev: Revisions, config: RepoGuardConfig, snapshot:
     else {
       f.headContent = content;
       f.baseContent = baseContents.get(f.oldPath ?? f.path);
-      // Generated/vendored files are not reviewed per file (RG023 reports a marker newly added to a reviewed file).
+      // Generated/vendored files are not reviewed per file (FS023 reports a marker newly added to a reviewed file).
       if (!f.ignored && isGenerated(content) && (f.baseContent === undefined || isGenerated(f.baseContent))) {
         f.ignored = true;
         diag.generated.push(f.path);
@@ -263,7 +263,7 @@ async function collectChanges(rev: Revisions, config: RepoGuardConfig, snapshot:
 }
 
 /** Module records for the head version of changed script files, resolved against the head file list. */
-function buildHeadView(rev: Revisions, config: RepoGuardConfig, index: RepoIndex, files: ChangedFile[], diag: Diagnostics) {
+function buildHeadView(rev: Revisions, config: FeShieldConfig, index: RepoIndex, files: ChangedFile[], diag: Diagnostics) {
   const headFiles = new Set(index.files);
   if (rev.mode === 'changed-files') {
     for (const f of files) {
@@ -371,7 +371,7 @@ export async function run(opts: RunOptions): Promise<Report> {
   const kept = sup.kept.sort(compareFindings);
   const score = computeScore(kept, config);
   return {
-    tool: { name: 'repoguard', version: VERSION },
+    tool: { name: 'feshield', version: VERSION },
     base: rev.baseSha,
     head: rev.headIsWorktree ? 'WORKTREE' : rev.headSha,
     mergeBase: rev.mergeBaseSha,

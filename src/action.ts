@@ -15,17 +15,17 @@ async function runAction(): Promise<number> {
   if (workdir) process.chdir(path.resolve(process.env.GITHUB_WORKSPACE ?? process.cwd(), workdir));
   const base = input('base-sha') || (process.env.GITHUB_BASE_REF && `origin/${process.env.GITHUB_BASE_REF}`) || '';
   const head = input('head-sha') || 'HEAD';
-  const outputDir = input('output-dir') || 'repoguard-report';
+  const outputDir = input('output-dir') || 'feshield-report';
   const args = ['check', '--head', head, '--format', input('format') || 'github,sarif,json,markdown', '--output-dir', outputDir];
   if (base) args.push('--base', base);
   if (input('mode')) args.push('--mode', input('mode'));
   if (input('config')) args.push('--config', input('config'));
   if (input('org-config')) args.push('--org-config', input('org-config'));
   if (input('only')) args.push('--only', input('only'));
-  process.env.REPOGUARD_HEAD_SHA = head;
+  process.env.FESHIELD_HEAD_SHA = head;
   const code = await main(args);
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `report-dir=${path.resolve(outputDir)}\nsarif-file=${path.resolve(outputDir, 'repoguard.sarif')}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `report-dir=${path.resolve(outputDir)}\nsarif-file=${path.resolve(outputDir, 'feshield.sarif')}\n`);
   }
   // Warning-only rollout: report everything, never block, but still fail on analysis errors.
   if (code === 1 && input('fail-on-findings') === 'false') return 0;
@@ -37,7 +37,7 @@ runAction().then(
     process.exitCode = code;
   },
   (err) => {
-    process.stderr.write(`repoguard: ${(err as Error).stack}\n`);
+    process.stderr.write(`feshield: ${(err as Error).stack}\n`);
     process.exitCode = 2;
   },
 );

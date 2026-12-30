@@ -1,6 +1,6 @@
 version: 1
 rules:
-  RG003: { severity: error }
+  FS003: { severity: error }
 architecture:
   layers:
     - { name: components, files: 'src/components/**', may-import: [hooks, utils] }

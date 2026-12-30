@@ -67,7 +67,7 @@ function tokenSuggestion(table: TokenTable, value: string): { text: string; evid
 }
 
 // ---------------------------------------------------------------------------------------------
-// RG003: inline styles
+// FS003: inline styles
 // ---------------------------------------------------------------------------------------------
 
 function isStaticValue(e: ts.Expression): boolean {
@@ -99,7 +99,7 @@ function resolveLocalObject(id: ts.Identifier, sf: ts.SourceFile): ts.ObjectLite
 }
 
 const inlineStyles: Rule = {
-  meta: RULE_CATALOG.RG003,
+  meta: RULE_CATALOG.FS003,
   appliesTo: (p) => isScriptFile(p) && isJsxFile(p),
   checkFile(file, ctx) {
     const sf = sourceOf(file);
@@ -156,7 +156,7 @@ const inlineStyles: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG006: hardcoded values
+// FS006: hardcoded values
 // ---------------------------------------------------------------------------------------------
 
 const COLOR_PROP_HINT = /(color|background|border|shadow|fill|stroke|outline|\[#)/i;
@@ -286,7 +286,7 @@ function hardcodedInStyles(file: FileUnderCheck, ctx: RuleContext, table: TokenT
 }
 
 const hardcodedValues: Rule = {
-  meta: RULE_CATALOG.RG006,
+  meta: RULE_CATALOG.FS006,
   appliesTo: (p) => isScriptFile(p) || isStyleFile(p),
   checkFile(file, ctx) {
     if (exemptForHardcoding(ctx, file.path)) return [];
@@ -296,7 +296,7 @@ const hardcodedValues: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG020: SCSS duplication
+// FS020: SCSS duplication
 // ---------------------------------------------------------------------------------------------
 
 function meaningfulTokenValue(v: string): boolean {
@@ -307,7 +307,7 @@ function meaningfulTokenValue(v: string): boolean {
 }
 
 const scssDuplication: Rule = {
-  meta: RULE_CATALOG.RG020,
+  meta: RULE_CATALOG.FS020,
   appliesTo: (p) => isStyleFile(p),
   checkFile(file, ctx) {
     const root = parseStyles(file.path, file.content);

@@ -55,7 +55,7 @@ function nearest(fn: FunctionRecord, pool: Located[], threshold: number, minToke
 }
 
 const duplicateLogic: Rule = {
-  meta: RULE_CATALOG.RG004,
+  meta: RULE_CATALOG.FS004,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file, ctx) {
     const includeTests = Boolean(ctx.ruleOptions.includeTests ?? false);

@@ -20,15 +20,15 @@ import { VERSION } from './version.js';
 
 export const EXIT = { pass: 0, fail: 1, error: 2 } as const;
 
-const HELP = `RepoGuard ${VERSION}: repository-aware consistency checks for pull requests.
+const HELP = `FeShield ${VERSION}: repository-aware consistency checks for pull requests.
 
 Usage:
-  repoguard check [options]       Check changes between a base and head (default command)
-  repoguard audit [options]       Check every file against the repository's own conventions
-  repoguard conventions [--ref R] Show conventions inferred from the repository
-  repoguard rules                 List the rule catalog and effective settings
-  repoguard init                  Write an example .repoguard.yml
-  repoguard validate-config [F]   Validate a configuration file
+  feshield check [options]       Check changes between a base and head (default command)
+  feshield audit [options]       Check every file against the repository's own conventions
+  feshield conventions [--ref R] Show conventions inferred from the repository
+  feshield rules                 List the rule catalog and effective settings
+  feshield init                  Write an example .feshield.yml
+  feshield validate-config [F]   Validate a configuration file
 
 Options for check/audit:
   --base <ref>            Base commit or branch (default: $GITHUB_BASE_REF, origin/HEAD, main, master)
@@ -36,8 +36,8 @@ Options for check/audit:
   --mode <m>              changed-files | all-files
   --config <file>         Read configuration from a local file instead of the base commit
   --config-from-head      Use the head's configuration (local experiments only; never in CI)
-  --org-config <file>     Organization defaults (also $REPOGUARD_ORG_CONFIG)
-  --only <ids>            Run only these rules, e.g. RG003,RG006
+  --org-config <file>     Organization defaults (also $FESHIELD_ORG_CONFIG)
+  --only <ids>            Run only these rules, e.g. FS003,FS006
   --format <list>         console,json,sarif,markdown,github (default: console)
   --output-dir <dir>      Where json/sarif/markdown reports are written (default: .)
   --no-cache              Do not read or write the base index cache
@@ -48,7 +48,7 @@ Exit codes: 0 pass, 1 quality gate failed, 2 analysis or configuration error.`;
 
 function logger(quiet: boolean) {
   return (msg: string) => {
-    if (!quiet) process.stderr.write(`[repoguard] ${msg}\n`);
+    if (!quiet) process.stderr.write(`[feshield] ${msg}\n`);
   };
 }
 
@@ -67,7 +67,7 @@ async function writeReports(report: Report, formats: string[], outputDir: string
     await fs.mkdir(outputDir, { recursive: true });
     const p = path.join(outputDir, name);
     await fs.writeFile(p, content + '\n');
-    process.stderr.write(`[repoguard] wrote ${p}\n`);
+    process.stderr.write(`[feshield] wrote ${p}\n`);
   };
   for (const format of formats) {
     switch (format) {
@@ -75,13 +75,13 @@ async function writeReports(report: Report, formats: string[], outputDir: string
         process.stdout.write(formatConsole(report, { verbose }) + '\n');
         break;
       case 'json':
-        await write('repoguard.json', formatJson(report));
+        await write('feshield.json', formatJson(report));
         break;
       case 'sarif':
-        await write('repoguard.sarif', formatSarif(report));
+        await write('feshield.sarif', formatSarif(report));
         break;
       case 'markdown':
-        await write('repoguard.md', formatMarkdown(report));
+        await write('feshield.md', formatMarkdown(report));
         break;
       case 'github': {
         const annotations = formatGithubAnnotations(report);
@@ -165,7 +165,7 @@ async function cmdInit(): Promise<number> {
     }
   }
   await fs.writeFile(path.join(root, CONFIG_FILES[0]!), EXAMPLE_CONFIG);
-  process.stdout.write(`Wrote ${CONFIG_FILES[0]}. Run "repoguard conventions" to see what RepoGuard infers from this repository.\n`);
+  process.stdout.write(`Wrote ${CONFIG_FILES[0]}. Run "feshield conventions" to see what FeShield infers from this repository.\n`);
   return 0;
 }
 
@@ -191,7 +191,7 @@ async function cmdConventions(argv: string[]): Promise<number> {
     process.stdout.write(JSON.stringify(c, null, 2) + '\n');
     return 0;
   }
-  const out: string[] = [`Conventions inferred from ${sha.slice(0, 12)} (advisory until approved in .repoguard.yml)`, ''];
+  const out: string[] = [`Conventions inferred from ${sha.slice(0, 12)} (advisory until approved in .feshield.yml)`, ''];
   out.push('Where files live:');
   for (const [kind, roots] of Object.entries(c.kindRoots)) {
     const total = Object.values(roots ?? {}).reduce((s, n) => s + n, 0);
@@ -285,17 +285,17 @@ export async function main(argv: string[]): Promise<number> {
     const e = err as Error;
     const known =
       e instanceof ConfigError || e instanceof GitError || e instanceof AnalysisError || (e as NodeJS.ErrnoException).code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION';
-    process.stderr.write(`repoguard: ${known ? e.message : (e.stack ?? e.message)}\n`);
+    process.stderr.write(`feshield: ${known ? e.message : (e.stack ?? e.message)}\n`);
     return EXIT.error;
   }
 }
 
-const isEntry = process.argv[1] && /(^|[\\/])(cli\.(js|ts|mjs)|repoguard)$/.test(process.argv[1]);
+const isEntry = process.argv[1] && /(^|[\\/])(cli\.(js|ts|mjs)|feshield)$/.test(process.argv[1]);
 if (isEntry) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (err) => {
-      process.stderr.write(`repoguard: ${(err as Error).stack}\n`);
+      process.stderr.write(`feshield: ${(err as Error).stack}\n`);
       process.exit(EXIT.error);
     },
   );

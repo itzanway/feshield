@@ -1,4 +1,4 @@
-# Copy to .github/workflows/repoguard.yml in a repository that should be checked.
+# Copy to .github/workflows/feshield.yml in a repository that should be checked.
 # Pin actions to reviewed commit SHAs in production (shown here with tags for readability).
 name: Repository Consistency Check
 
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  repoguard:
+  feshield:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -20,10 +20,10 @@ jobs:
           persist-credentials: false
       - uses: actions/cache@v4
         with:
-          path: .repoguard-cache
-          key: repoguard-${{ github.event.pull_request.base.sha }}
-          restore-keys: repoguard-
-      - uses: itzanway/ci-guard@v1
+          path: .feshield-cache
+          key: feshield-${{ github.event.pull_request.base.sha }}
+          restore-keys: feshield-
+      - uses: itzanway/feshield@v1
         with:
           base-sha: ${{ github.event.pull_request.base.sha }}
           head-sha: ${{ github.event.pull_request.head.sha }}

@@ -1,11 +1,11 @@
 # Central, reusable workflow. Repositories call it with:
 #
 #   jobs:
-#     repoguard:
-#       uses: itzanway/ci-guard/.github/workflows/repoguard-reusable.yml@<reviewed-commit-sha>
+#     feshield:
+#       uses: itzanway/feshield/.github/workflows/feshield-reusable.yml@<reviewed-commit-sha>
 #
 # Make the calling job a required status check (branch protection or an organization ruleset).
-name: RepoGuard (reusable)
+name: FeShield (reusable)
 
 on:
   workflow_call:
@@ -22,7 +22,7 @@ on:
         default: ''
       org-config-path:
         type: string
-        default: repoguard/org.yml
+        default: feshield/org.yml
     outputs:
       status:
         value: ${{ jobs.check.outputs.status }}
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      status: ${{ steps.repoguard.outputs.status }}
+      status: ${{ steps.feshield.outputs.status }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,27 +46,27 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ inputs.org-config-repository }}
-          path: .repoguard-org
+          path: .feshield-org
           persist-credentials: false
       - name: Restore base index cache
         uses: actions/cache@v4
         with:
-          path: .repoguard-cache
-          key: repoguard-${{ github.event.pull_request.base.sha || github.sha }}
-          restore-keys: repoguard-
-      - id: repoguard
-        uses: itzanway/ci-guard@v1
+          path: .feshield-cache
+          key: feshield-${{ github.event.pull_request.base.sha || github.sha }}
+          restore-keys: feshield-
+      - id: feshield
+        uses: itzanway/feshield@v1
         with:
           base-sha: ${{ github.event.pull_request.base.sha }}
           head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
-          org-config: ${{ inputs.org-config-repository != '' && format('.repoguard-org/{0}', inputs.org-config-path) || '' }}
+          org-config: ${{ inputs.org-config-repository != '' && format('.feshield-org/{0}', inputs.org-config-path) || '' }}
           fail-on-findings: ${{ inputs.fail-on-findings }}
       - name: Keep reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: repoguard-report
-          path: repoguard-report/
+          name: feshield-report
+          path: feshield-report/
           retention-days: 14
 
   # SARIF upload needs security-events: write, so it runs in a separate job that never executes PR code.
@@ -81,9 +81,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: repoguard-report
-          path: repoguard-report
+          name: feshield-report
+          path: feshield-report
       - uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: repoguard-report/repoguard.sarif
-          category: repoguard
+          sarif_file: feshield-report/feshield.sarif
+          category: feshield

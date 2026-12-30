@@ -86,7 +86,7 @@ describe('baseline comparison', () => {
 describe('score and gate', () => {
   const { config } = resolveConfig(undefined, []);
   const mk = (over: Partial<Finding>): Finding => ({
-    ruleId: 'RG003',
+    ruleId: 'FS003',
     ruleName: 'x',
     category: 'styling',
     severity: 'warning',
@@ -108,7 +108,7 @@ describe('score and gate', () => {
     const score = computeScore([], config);
     expect(evaluateGate([mk({ severity: 'error', advisory: true })], score, config, []).status).toBe('pass');
     expect(evaluateGate([mk({ severity: 'error' })], score, config, []).status).toBe('fail');
-    expect(evaluateGate([], score, config, ['RG003 failed']).status).toBe('error');
+    expect(evaluateGate([], score, config, ['FS003 failed']).status).toBe('error');
   });
   it('normalises colours', () => {
     expect(normaliseColor('#FFF')).toBe('#ffffff');

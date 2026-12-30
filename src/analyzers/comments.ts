@@ -6,7 +6,7 @@ import { RULE_CATALOG } from '../rules/catalog.js';
 import { isTestLike, sourceOf, splitWords } from './helpers.js';
 
 const DIRECTIVE =
-  /^(eslint|tslint|prettier|istanbul|c8|@ts-|stylelint|jshint|global |webpackChunkName|webpack|#region|#endregion|region|endregion|repoguard-|biome-|oxlint|@vite-ignore|noinspection|@jsx|@refresh|harmony|sourceMappingURL|\/\s*<reference)/i;
+  /^(eslint|tslint|prettier|istanbul|c8|@ts-|stylelint|jshint|global |webpackChunkName|webpack|#region|#endregion|region|endregion|feshield-|biome-|oxlint|@vite-ignore|noinspection|@jsx|@refresh|harmony|sourceMappingURL|\/\s*<reference)/i;
 const LICENSE = /(copyright|license|licensed|spdx|all rights reserved)/i;
 const NARRATION =
   /^(?:(?:i(?:'ve| have)?|we(?:'ve| have)?)\s+)?(added|updated|changed|modified|fixed|removed|refactored|replaced|moved|now uses?|new:|new code|edit:|change:)\b/i;
@@ -162,7 +162,7 @@ function groupLineComments(comments: CommentInfo[]): CommentInfo[][] {
 }
 
 const commentQuality: Rule = {
-  meta: RULE_CATALOG.RG008,
+  meta: RULE_CATALOG.FS008,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file) {
     const sf = sourceOf(file);
@@ -235,11 +235,11 @@ const commentQuality: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG009: required documentation
+// FS009: required documentation
 // ---------------------------------------------------------------------------------------------
 
 const requiredDocs: Rule = {
-  meta: RULE_CATALOG.RG009,
+  meta: RULE_CATALOG.FS009,
   appliesTo: (p) => isScriptFile(p) && !isTestLike(p),
   checkFile(file, ctx) {
     const reqs = ctx.config.documentation.require.length

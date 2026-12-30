@@ -1,9 +1,9 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { ConfigError, parseConfigText, resolveConfig, type ConfigLayer, type RepoGuardConfig } from './config.js';
+import { ConfigError, parseConfigText, resolveConfig, type ConfigLayer, type FeShieldConfig } from './config.js';
 import { readBlob } from './git.js';
 
-export const CONFIG_FILES = ['.repoguard.yml', '.repoguard.yaml'];
+export const CONFIG_FILES = ['.feshield.yml', '.feshield.yaml'];
 
 /**
  * Where the enforcement policy is read from. In CI it must be the base commit, so a pull request
@@ -12,7 +12,7 @@ export const CONFIG_FILES = ['.repoguard.yml', '.repoguard.yaml'];
 export type ConfigSource = { kind: 'commit'; sha: string } | { kind: 'worktree' } | { kind: 'file'; path: string };
 
 export interface LoadedConfig {
-  config: RepoGuardConfig;
+  config: FeShieldConfig;
   sources: string[];
   notes: string[];
 }

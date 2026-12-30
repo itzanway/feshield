@@ -1,17 +1,17 @@
 import picomatch from 'picomatch';
 import { commentMask } from '../adapters/comment-mask.js';
 import { isRuleId } from '../rules/catalog.js';
-import type { RepoGuardConfig } from './config.js';
+import type { FeShieldConfig } from './config.js';
 import type { Finding, RuleId } from './types.js';
 
 /**
  * Inline suppressions, in any comment syntax:
- *   repoguard-disable-next-line RG003 -- reason [until 2027-06-30]
- *   repoguard-disable-line RG006, RG003 -- reason
- *   repoguard-disable-file RG001 -- reason
- * A reason is mandatory; suppressions without one are ignored and reported by RG023.
+ *   feshield-disable-next-line FS003 -- reason [until 2027-06-30]
+ *   feshield-disable-line FS006, FS003 -- reason
+ *   feshield-disable-file FS001 -- reason
+ * A reason is mandatory; suppressions without one are ignored and reported by FS023.
  */
-const SUPPRESSION_RE = /repoguard-disable(-next-line|-line|-file)\b([^\n]*)/;
+const SUPPRESSION_RE = /feshield-disable(-next-line|-line|-file)\b([^\n]*)/;
 
 export interface InlineSuppression {
   kind: 'next-line' | 'line' | 'file';
@@ -79,7 +79,7 @@ export interface SuppressionResult {
 /** Applies configured exceptions and valid inline suppressions to findings. */
 export function applySuppressions(
   findings: Finding[],
-  config: RepoGuardConfig,
+  config: FeShieldConfig,
   headContents: Map<string, string>,
   today = new Date().toISOString().slice(0, 10),
 ): SuppressionResult {
@@ -98,7 +98,7 @@ export function applySuppressions(
       continue;
     }
     // Policy-weakening findings cannot be silenced inline: that would let a change approve itself.
-    if (f.ruleId !== 'RG023' && f.ruleId !== 'RG019') {
+    if (f.ruleId !== 'FS023' && f.ruleId !== 'FS019') {
       let list = inline.get(f.file);
       if (!list) {
         const content = headContents.get(f.file);

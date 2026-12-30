@@ -27,7 +27,7 @@ jobs:
         run: git diff --exit-code -- dist/
 
   self-check:
-    # RepoGuard checks its own pull requests, in warning-only mode.
+    # FeShield checks its own pull requests, in warning-only mode.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:

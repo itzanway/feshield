@@ -25,8 +25,8 @@ describe('setup page generator', () => {
           for (const codeScanning of flags) {
             const wf = parse(workflowYaml({ mode, cache, keepReports, codeScanning }));
             expect(wf.permissions).toEqual({ contents: 'read' });
-            const steps = wf.jobs.repoguard.steps as Array<Record<string, any>>;
-            const guard = steps.find((s) => String(s.uses).startsWith('itzanway/ci-guard@'))!;
+            const steps = wf.jobs.feshield.steps as Array<Record<string, any>>;
+            const guard = steps.find((s) => String(s.uses).startsWith('itzanway/feshield@'))!;
             expect(guard.with['fail-on-findings']).toBe(mode === 'warn' ? 'false' : 'true');
             expect(steps[0]!.with['fetch-depth']).toBe(0);
             expect(Boolean(wf.jobs['code-scanning'])).toBe(codeScanning);
@@ -34,7 +34,7 @@ describe('setup page generator', () => {
           }
   });
 
-  it('produces a configuration RepoGuard accepts', () => {
+  it('produces a configuration FeShield accepts', () => {
     for (const mode of modes)
       for (const layers of flags) {
         const text = configYaml({
@@ -55,9 +55,9 @@ describe('setup page generator', () => {
 
   it('builds a GitHub new-file link that round-trips the content', () => {
     const content = workflowYaml({ mode: 'warn', cache: true });
-    const url = new URL(newFileUrl('octo/app', 'release/2.x', '.github/workflows/repoguard.yml', content));
+    const url = new URL(newFileUrl('octo/app', 'release/2.x', '.github/workflows/feshield.yml', content));
     expect(url.pathname).toBe('/octo/app/new/release/2.x');
-    expect(url.searchParams.get('filename')).toBe('.github/workflows/repoguard.yml');
+    expect(url.searchParams.get('filename')).toBe('.github/workflows/feshield.yml');
     expect(url.searchParams.get('value')).toBe(content);
   });
 });

@@ -1,9 +1,9 @@
 node_modules/
-.repoguard-cache/
-repoguard-report/
-repoguard.json
-repoguard.sarif
-repoguard.md
+.feshield-cache/
+feshield-report/
+feshield.json
+feshield.sarif
+feshield.md
 coverage/
 *.log
 # dist/ is committed on purpose: the GitHub Action runs the bundled dist/action.js.

@@ -3,7 +3,7 @@ import picomatch from 'picomatch';
 import { analyseModule } from '../adapters/typescript/module.js';
 import { isScriptFile } from '../adapters/typescript/ast.js';
 import { isStyleFile, parseStyles, summariseStyles } from '../adapters/scss/parse.js';
-import { ignoreGlobs, type RepoGuardConfig } from '../core/config.js';
+import { ignoreGlobs, type FeShieldConfig } from '../core/config.js';
 import { INDEX_SCHEMA_VERSION, VERSION } from '../version.js';
 import { buildImporters, detectConventions } from './convention-detector.js';
 import { createResolver, readTsPathConfig, type ImportResolver } from './resolver.js';
@@ -21,7 +21,7 @@ export function makeMatcher(globs: string[]): (p: string) => boolean {
   return picomatch(globs, { dot: true });
 }
 
-export function isTokenFile(config: RepoGuardConfig, p: string): boolean {
+export function isTokenFile(config: FeShieldConfig, p: string): boolean {
   return makeMatcher(config.tokens.files)(p);
 }
 
@@ -32,7 +32,7 @@ export interface IndexedSnapshot {
   resolver: ImportResolver;
 }
 
-export async function buildIndex(source: FileSource, config: RepoGuardConfig, log: (m: string) => void = () => {}): Promise<IndexedSnapshot> {
+export async function buildIndex(source: FileSource, config: FeShieldConfig, log: (m: string) => void = () => {}): Promise<IndexedSnapshot> {
   const started = Date.now();
   const ignored = makeMatcher(ignoreGlobs(config));
   const included = makeMatcher(config.analysis.include);
@@ -148,6 +148,6 @@ export function parsePackageJson(p: string, text: string): PackageRecord | undef
 }
 
 /** Resolver for a previously cached index (the file list and tsconfig paths are stored in it). */
-export function resolverForIndex(index: RepoIndex, config: RepoGuardConfig): ImportResolver {
+export function resolverForIndex(index: RepoIndex, config: FeShieldConfig): ImportResolver {
   return createResolver(new Set(index.files), index.tsconfig, config.architecture.aliases);
 }

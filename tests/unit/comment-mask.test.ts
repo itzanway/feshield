@@ -30,9 +30,9 @@ describe('comment mask', () => {
 
 describe('suppressions only count in comments', () => {
   it('ignores directives quoted in strings', () => {
-    const src = "const s = '// repoguard-disable-line RG003 -- why';\n// repoguard-disable-next-line RG006 -- design token pending\nconst c = 1;\n";
+    const src = "const s = '// feshield-disable-line FS003 -- why';\n// feshield-disable-next-line FS006 -- design token pending\nconst c = 1;\n";
     const found = parseSuppressions(src, 'a.ts');
-    expect(found.map((s) => s.rules)).toEqual([['RG006']]);
+    expect(found.map((s) => s.rules)).toEqual([['FS006']]);
     expect(found[0]!.target).toBe(3);
   });
 });

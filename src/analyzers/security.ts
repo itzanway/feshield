@@ -92,7 +92,7 @@ export function scanLineForSecrets(text: string): Array<{ pattern: SecretPattern
 const SANITIZERS = /(sanitize|purify|dompurify|xss|escape|sanitizeHtml|safeHtml)/i;
 
 const secretsAndUnsafeOps: Rule = {
-  meta: RULE_CATALOG.RG019,
+  meta: RULE_CATALOG.FS019,
   // Every text file: secrets end up in config, docs and fixtures too.
   appliesTo: () => true,
   checkFile(file, ctx) {

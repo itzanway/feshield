@@ -31,7 +31,7 @@ export function formatGithubAnnotations(report: Report): string {
     lines.push(`::${level} ${props}::${escapeData(body)}`);
   }
   if (report.findings.length > MAX_ANNOTATIONS)
-    lines.push(`::notice::${report.findings.length - MAX_ANNOTATIONS} more RepoGuard findings are in the job summary and reports.`);
+    lines.push(`::notice::${report.findings.length - MAX_ANNOTATIONS} more FeShield findings are in the job summary and reports.`);
   return lines.join('\n');
 }
 

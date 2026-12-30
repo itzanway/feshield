@@ -87,7 +87,7 @@ function sameFamily(a: string, b: string): boolean {
 
 /** Packages typically used by tooling rather than imported from source. */
 const TOOLING =
-  /^(@types\/|eslint|@eslint|prettier|typescript$|ts-node|tsx$|vite|@vitejs|webpack|babel|@babel|jest|vitest|@vitest|@testing-library|postcss|autoprefixer|sass$|sass-embedded|tailwindcss|husky|lint-staged|nodemon|concurrently|rimraf|cross-env|npm-run-all|storybook|@storybook|stylelint|@commitlint|commitizen|semantic-release|@changesets|rollup|@rollup|esbuild|tsup|turbo|nx$|@nx|lerna|cypress|playwright|@playwright|msw|dotenv|identity-obj-proxy|jsdom|happy-dom|@swc|swc|ts-jest|knip|depcheck|serve|http-server|patch-package|typedoc|size-limit|@size-limit|wait-on|start-server-and-test|chromatic|@typescript-eslint|tslib|core-js|regenerator-runtime|@next|next$|react-scripts|craco|@craco|repoguard)/;
+  /^(@types\/|eslint|@eslint|prettier|typescript$|ts-node|tsx$|vite|@vitejs|webpack|babel|@babel|jest|vitest|@vitest|@testing-library|postcss|autoprefixer|sass$|sass-embedded|tailwindcss|husky|lint-staged|nodemon|concurrently|rimraf|cross-env|npm-run-all|storybook|@storybook|stylelint|@commitlint|commitizen|semantic-release|@changesets|rollup|@rollup|esbuild|tsup|turbo|nx$|@nx|lerna|cypress|playwright|@playwright|msw|dotenv|identity-obj-proxy|jsdom|happy-dom|@swc|swc|ts-jest|knip|depcheck|serve|http-server|patch-package|typedoc|size-limit|@size-limit|wait-on|start-server-and-test|chromatic|@typescript-eslint|tslib|core-js|regenerator-runtime|@next|next$|react-scripts|craco|@craco|feshield)/;
 
 const SECTIONS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const;
 
@@ -176,7 +176,7 @@ function checkManifest(file: ChangedFile, ctx: RuleContext): RawFinding[] {
 }
 
 const dependencies: Rule = {
-  meta: RULE_CATALOG.RG010,
+  meta: RULE_CATALOG.FS010,
   checkChange(ctx) {
     if (ctx.mode === 'all-files') return [];
     const out: RawFinding[] = [];
@@ -189,11 +189,11 @@ const dependencies: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG012: state management
+// FS012: state management
 // ---------------------------------------------------------------------------------------------
 
 const stateManagement: Rule = {
-  meta: RULE_CATALOG.RG012,
+  meta: RULE_CATALOG.FS012,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file, ctx) {
     if (file.isBaseline) return [];

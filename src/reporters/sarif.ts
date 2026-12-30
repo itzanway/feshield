@@ -2,8 +2,8 @@ import { RULE_CATALOG, ALL_RULE_IDS } from '../rules/catalog.js';
 import type { Report, Severity } from '../core/types.js';
 
 const LEVEL: Record<Severity, 'error' | 'warning' | 'note'> = { error: 'error', warning: 'warning', info: 'note' };
-/** Set REPOGUARD_DOCS_URL to the published rule documentation to link rules from code scanning. */
-const HELP_URI = process.env.REPOGUARD_DOCS_URL;
+/** Set FESHIELD_DOCS_URL to the published rule documentation to link rules from code scanning. */
+const HELP_URI = process.env.FESHIELD_DOCS_URL;
 
 /** SARIF 2.1.0 for GitHub code scanning and other SARIF consumers. */
 export function formatSarif(report: Report): string {
@@ -15,7 +15,7 @@ export function formatSarif(report: Report): string {
       {
         tool: {
           driver: {
-            name: 'RepoGuard',
+            name: 'FeShield',
             version: report.tool.version,
             ...(HELP_URI ? { informationUri: HELP_URI } : {}),
             rules: ALL_RULE_IDS.map((id) => {
@@ -31,7 +31,7 @@ export function formatSarif(report: Report): string {
             }),
           },
         },
-        automationDetails: { id: `repoguard/${report.mode}` },
+        automationDetails: { id: `feshield/${report.mode}` },
         ...(report.head !== 'WORKTREE' && process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY
           ? { versionControlProvenance: [{ repositoryUri: `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}`, revisionId: report.head }] }
           : {}),
@@ -50,7 +50,7 @@ export function formatSarif(report: Report): string {
               },
             },
           ],
-          partialFingerprints: { 'repoguard/v1': f.fingerprint },
+          partialFingerprints: { 'feshield/v1': f.fingerprint },
           properties: { confidence: f.confidence, advisory: f.advisory, category: f.category },
         })),
         invocations: [

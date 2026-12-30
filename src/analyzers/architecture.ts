@@ -14,7 +14,7 @@ function importsOf(file: FileUnderCheck, ctx: RuleContext): ImportRecord[] {
 }
 
 // ---------------------------------------------------------------------------------------------
-// RG005: layers, forbidden imports, new cycles
+// FS005: layers, forbidden imports, new cycles
 // ---------------------------------------------------------------------------------------------
 
 function layerOf(ctx: RuleContext, p: string): string | undefined {
@@ -48,7 +48,7 @@ function findCycle(ctx: RuleContext, from: string, to: string): string[] | undef
 }
 
 const layers: Rule = {
-  meta: RULE_CATALOG.RG005,
+  meta: RULE_CATALOG.FS005,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file, ctx) {
     const { layers: layerDefs, forbiddenImports } = ctx.config.architecture;
@@ -106,7 +106,7 @@ const layers: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG021: bypassing shared modules
+// FS021: bypassing shared modules
 // ---------------------------------------------------------------------------------------------
 
 interface Usage {
@@ -136,7 +136,7 @@ function directUsages(file: FileUnderCheck, ctx: RuleContext): Usage[] {
 }
 
 const bypass: Rule = {
-  meta: RULE_CATALOG.RG021,
+  meta: RULE_CATALOG.FS021,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file, ctx) {
     const usages = directUsages(file, ctx).filter((u) => file.changed.addedLines.has(u.line));

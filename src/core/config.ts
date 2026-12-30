@@ -100,7 +100,7 @@ export const configSchema = z
         include: z.array(z.string()).default(['**/*']),
         ignore: z.array(z.string()).default([]),
         /** Directory for the base index cache; relative to the repository root. */
-        cacheDir: z.string().default('.repoguard-cache'),
+        cacheDir: z.string().default('.feshield-cache'),
       })
       .strict()
       .prefault({}),
@@ -165,17 +165,17 @@ export const configSchema = z
       })
       .strict()
       .prefault({}),
-    /** Files whose modification needs separate approval (RG023). */
+    /** Files whose modification needs separate approval (FS023). */
     protectedFiles: z.array(z.string()).optional(),
     /** Set only by an organization config: rules a repository cannot disable or downgrade. */
     lockedRules: z.array(z.string()).default([]),
   })
   .strict();
 
-export type RepoGuardConfig = z.infer<typeof configSchema>;
+export type FeShieldConfig = z.infer<typeof configSchema>;
 export type RuleSetting = z.infer<typeof ruleSetting>;
 
-export const DEFAULT_PROTECTED_FILES = ['.repoguard.yml', '.repoguard.yaml', '.github/workflows/**', '.github/CODEOWNERS', 'CODEOWNERS', 'docs/CODEOWNERS'];
+export const DEFAULT_PROTECTED_FILES = ['.feshield.yml', '.feshield.yaml', '.github/workflows/**', '.github/CODEOWNERS', 'CODEOWNERS', 'docs/CODEOWNERS'];
 
 export const DEFAULT_IGNORE = [
   '**/node_modules/**',
@@ -191,7 +191,7 @@ export const DEFAULT_IGNORE = [
   '**/*.min.css',
   '**/*.map',
   '**/*.snap',
-  '.repoguard-cache/**',
+  '.feshield-cache/**',
 ];
 
 /** Category weights used by the score; configurable and uncalibrated. */
@@ -267,7 +267,7 @@ export function parseConfigText(text: string, source: string): Record<string, un
   return camelizeKeys(doc) as Record<string, unknown>;
 }
 
-export function validateConfig(raw: unknown, source: string): RepoGuardConfig {
+export function validateConfig(raw: unknown, source: string): FeShieldConfig {
   const result = configSchema.safeParse(raw);
   if (!result.success) {
     const lines = result.error.issues.map((issue) => {
@@ -346,7 +346,7 @@ function normaliseSetting(setting: unknown, id: string): { enabled: boolean; sev
  * Builds the effective configuration from ordered layers: built-in defaults, organization defaults,
  * then repository configuration (with its `extends` chain already expanded by the caller).
  */
-export function resolveConfig(orgLayer: ConfigLayer | undefined, repoLayers: ConfigLayer[]): { config: RepoGuardConfig; notes: string[] } {
+export function resolveConfig(orgLayer: ConfigLayer | undefined, repoLayers: ConfigLayer[]): { config: FeShieldConfig; notes: string[] } {
   const notes: string[] = [];
   let merged: Record<string, unknown> = { version: 1 };
   const locked: string[] = [];
@@ -383,7 +383,7 @@ export interface EffectiveRuleSetting {
   options: Record<string, unknown>;
 }
 
-export function effectiveRuleSetting(config: RepoGuardConfig, id: RuleId): EffectiveRuleSetting {
+export function effectiveRuleSetting(config: FeShieldConfig, id: RuleId): EffectiveRuleSetting {
   const meta = RULE_CATALOG[id];
   const raw = config.rules[id];
   const base = normaliseSetting(raw, id);
@@ -397,20 +397,20 @@ export function effectiveRuleSetting(config: RepoGuardConfig, id: RuleId): Effec
   };
 }
 
-export function protectedFiles(config: RepoGuardConfig): string[] {
+export function protectedFiles(config: FeShieldConfig): string[] {
   return config.protectedFiles ?? DEFAULT_PROTECTED_FILES;
 }
 
-export function ignoreGlobs(config: RepoGuardConfig): string[] {
+export function ignoreGlobs(config: FeShieldConfig): string[] {
   return [...DEFAULT_IGNORE, ...config.analysis.ignore];
 }
 
-export function categoryWeights(config: RepoGuardConfig): Record<string, number> {
+export function categoryWeights(config: FeShieldConfig): Record<string, number> {
   return { ...DEFAULT_WEIGHTS, ...config.scoring.weights };
 }
 
-/** Example configuration written by `repoguard init`. */
-export const EXAMPLE_CONFIG = `# RepoGuard configuration. Enforcement policy is read from the base branch, so
+/** Example configuration written by `feshield init`. */
+export const EXAMPLE_CONFIG = `# FeShield configuration. Enforcement policy is read from the base branch, so
 # changes to this file only take effect after they are merged.
 version: 1
 
@@ -420,12 +420,12 @@ analysis:
     - '**/generated/**'
 
 rules:
-  RG003: { severity: error }  # inline styles
-  RG005: error                # layer violations
-  # RG001: { approved: true } # make inferred placement findings blocking once reviewed
+  FS003: { severity: error }  # inline styles
+  FS005: error                # layer violations
+  # FS001: { approved: true } # make inferred placement findings blocking once reviewed
 
 # exceptions:
-#   - rule: RG003
+#   - rule: FS003
 #     files: ['src/legacy/**']
 #     reason: Legacy widgets are being migrated in JIRA-123
 #     expires: 2027-06-30

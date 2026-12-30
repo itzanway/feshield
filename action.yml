@@ -1,4 +1,4 @@
-name: RepoGuard
+name: FeShield
 description: Repository-aware quality gate that flags changes inconsistent with the repository's own conventions, architecture and reusable code.
 author: itzanway
 branding:
@@ -29,9 +29,9 @@ inputs:
     required: false
     default: github,sarif,json,markdown
   output-dir:
-    description: Directory for repoguard.json, repoguard.sarif and repoguard.md.
+    description: Directory for feshield.json, feshield.sarif and feshield.md.
     required: false
-    default: repoguard-report
+    default: feshield-report
   fail-on-findings:
     description: Set to "false" for a warning-only rollout. Analysis errors still fail the step.
     required: false

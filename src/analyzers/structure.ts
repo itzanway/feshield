@@ -34,13 +34,13 @@ const KIND_LABEL: Record<FileKind, string> = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG001: placement
+// FS001: placement
 // ---------------------------------------------------------------------------------------------
 
 const INFERRED_PLACEMENT_KINDS = new Set<FileKind>(['component', 'hook', 'service', 'util', 'types', 'constants', 'style', 'story']);
 
 const placement: Rule = {
-  meta: RULE_CATALOG.RG001,
+  meta: RULE_CATALOG.FS001,
   checkFile(file, ctx) {
     if (file.isBaseline || !isNewLocation(file)) return [];
     const out: RawFinding[] = [];
@@ -101,7 +101,7 @@ const placement: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG007: naming
+// FS007: naming
 // ---------------------------------------------------------------------------------------------
 
 const NAMING_KEY: Partial<Record<FileKind, 'componentFiles' | 'hookFiles' | 'styleFiles' | 'utilityFiles'>> = {
@@ -171,7 +171,7 @@ function fileNameFinding(file: FileUnderCheck, ctx: RuleContext): RawFinding | u
 }
 
 const naming: Rule = {
-  meta: RULE_CATALOG.RG007,
+  meta: RULE_CATALOG.FS007,
   appliesTo: (p) => isScriptFile(p) || isStyleFile(p),
   checkFile(file, ctx) {
     const out: RawFinding[] = [];

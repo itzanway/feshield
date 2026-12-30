@@ -28,7 +28,7 @@ export interface TempRepo {
 
 /** Creates a git repository whose first commit (on main) is the given files or fixture directory. */
 export function createRepo(base: Record<string, string> | string): TempRepo {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'repoguard-test-'));
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'feshield-test-'));
   sh(dir, 'git', ['init', '-q', '-b', 'main']);
   sh(dir, 'git', ['config', 'commit.gpgsign', 'false']);
   const repo: TempRepo = {
@@ -68,7 +68,7 @@ export function overlay(repo: TempRepo, dir: string): void {
 
 /**
  * Commits `base` on main, applies `change` on a feature branch (null deletes a file),
- * runs RepoGuard against main, and cleans up.
+ * runs FeShield against main, and cleans up.
  */
 export async function check(
   base: Record<string, string> | string,

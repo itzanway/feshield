@@ -3,8 +3,8 @@ import type { RuleId, RuleMeta } from '../core/types.js';
 const meta = (m: RuleMeta): RuleMeta => m;
 
 export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
-  RG001: meta({
-    id: 'RG001',
+  FS001: meta({
+    id: 'FS001',
     name: 'file-placement',
     category: 'architecture',
     description: 'New files must be placed where files of the same kind live, or where configured placement rules allow.',
@@ -12,8 +12,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG002: meta({
-    id: 'RG002',
+  FS002: meta({
+    id: 'FS002',
     name: 'component-reuse',
     category: 'reuse',
     description: 'A new component closely resembles an existing component in the base branch.',
@@ -21,8 +21,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG003: meta({
-    id: 'RG003',
+  FS003: meta({
+    id: 'FS003',
     name: 'inline-styles',
     category: 'styling',
     description: 'Static inline JSX styles instead of the repository styling system (SCSS).',
@@ -30,8 +30,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG004: meta({
-    id: 'RG004',
+  FS004: meta({
+    id: 'FS004',
     name: 'duplicate-logic',
     category: 'duplication',
     description: 'A new or changed function duplicates existing logic structurally.',
@@ -39,8 +39,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG005: meta({
-    id: 'RG005',
+  FS005: meta({
+    id: 'FS005',
     name: 'layer-violation',
     category: 'architecture',
     description: 'Import that crosses a configured layer boundary or a forbidden import.',
@@ -48,8 +48,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG006: meta({
-    id: 'RG006',
+  FS006: meta({
+    id: 'FS006',
     name: 'hardcoded-values',
     category: 'styling',
     description: 'Hardcoded colours, URLs or spacing where design tokens or configuration exist.',
@@ -57,8 +57,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG007: meta({
-    id: 'RG007',
+  FS007: meta({
+    id: 'FS007',
     name: 'naming-conventions',
     category: 'naming',
     description: 'Names of components, hooks and files that break configured or inferred conventions.',
@@ -66,8 +66,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG008: meta({
-    id: 'RG008',
+  FS008: meta({
+    id: 'FS008',
     name: 'comment-quality',
     category: 'readability',
     description: 'Comments that restate the code, narrate the change, or are commented-out code.',
@@ -75,8 +75,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG009: meta({
-    id: 'RG009',
+  FS009: meta({
+    id: 'FS009',
     name: 'required-docs',
     category: 'readability',
     description: 'Exported symbols without the documentation required by configuration.',
@@ -84,8 +84,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: false,
     advisoryByDefault: false,
   }),
-  RG010: meta({
-    id: 'RG010',
+  FS010: meta({
+    id: 'FS010',
     name: 'dependencies',
     category: 'dependencies',
     description: 'New dependencies that duplicate an existing one, are unused, or are declared twice.',
@@ -93,8 +93,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG011: meta({
-    id: 'RG011',
+  FS011: meta({
+    id: 'FS011',
     name: 'error-handling',
     category: 'error-handling',
     description: 'Swallowed errors, empty catch blocks and throwing non-Error values.',
@@ -102,8 +102,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG012: meta({
-    id: 'RG012',
+  FS012: meta({
+    id: 'FS012',
     name: 'state-management',
     category: 'architecture',
     description: 'A state-management approach the repository does not already use.',
@@ -111,8 +111,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG013: meta({
-    id: 'RG013',
+  FS013: meta({
+    id: 'FS013',
     name: 'change-scope',
     category: 'readability',
     description: 'Formatting-only edits, oversized change sets and lockfile churn.',
@@ -120,8 +120,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG014: meta({
-    id: 'RG014',
+  FS014: meta({
+    id: 'FS014',
     name: 'complexity',
     category: 'readability',
     description: 'Functions whose complexity, nesting, length or parameter count exceeds limits.',
@@ -129,8 +129,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG015: meta({
-    id: 'RG015',
+  FS015: meta({
+    id: 'FS015',
     name: 'unsafe-types',
     category: 'type-safety',
     description: 'any, double assertions, and TypeScript suppression comments.',
@@ -138,8 +138,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG016: meta({
-    id: 'RG016',
+  FS016: meta({
+    id: 'FS016',
     name: 'missing-tests',
     category: 'testing',
     description: 'New source modules without tests in a repository that tests comparable code.',
@@ -147,8 +147,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG017: meta({
-    id: 'RG017',
+  FS017: meta({
+    id: 'FS017',
     name: 'dead-code',
     category: 'readability',
     description: 'Unused imports, variables and functions; unreachable statements.',
@@ -156,8 +156,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG018: meta({
-    id: 'RG018',
+  FS018: meta({
+    id: 'FS018',
     name: 'debug-artifacts',
     category: 'readability',
     description: 'Debug logging, debugger statements, focused tests and temporary files.',
@@ -165,8 +165,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG019: meta({
-    id: 'RG019',
+  FS019: meta({
+    id: 'FS019',
     name: 'secrets-and-unsafe-operations',
     category: 'security',
     description: 'Committed secrets and unsafe operations (eval, raw HTML injection).',
@@ -174,8 +174,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG020: meta({
-    id: 'RG020',
+  FS020: meta({
+    id: 'FS020',
     name: 'scss-duplication',
     category: 'styling',
     description: 'Duplicate SCSS selectors, declarations and design tokens.',
@@ -183,8 +183,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG021: meta({
-    id: 'RG021',
+  FS021: meta({
+    id: 'FS021',
     name: 'bypassed-shared-modules',
     category: 'reuse',
     description: 'Direct use of a library or API that the repository wraps in a shared module.',
@@ -192,8 +192,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG022: meta({
-    id: 'RG022',
+  FS022: meta({
+    id: 'FS022',
     name: 'needless-abstraction',
     category: 'reuse',
     description: 'Wrapper components and functions that only forward to something else.',
@@ -201,8 +201,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: true,
   }),
-  RG023: meta({
-    id: 'RG023',
+  FS023: meta({
+    id: 'FS023',
     name: 'weakened-policy',
     category: 'policy',
     description: 'Changes that disable checks, weaken compiler or linter settings, or edit protected policy.',
@@ -210,8 +210,8 @@ export const RULE_CATALOG: Record<RuleId, RuleMeta> = {
     defaultEnabled: true,
     advisoryByDefault: false,
   }),
-  RG024: meta({
-    id: 'RG024',
+  FS024: meta({
+    id: 'FS024',
     name: 'accessibility-and-ui-consistency',
     category: 'accessibility',
     description: 'Accessibility regressions in JSX and raw elements where a shared UI component exists.',

@@ -1,11 +1,11 @@
 {
-  "name": "repo-guard",
+  "name": "feshield",
   "version": "0.1.0",
   "description": "Repository-aware CI quality gate: flags changes that are inconsistent with the conventions, architecture and reusable code already in the repository.",
   "license": "MIT",
   "private": true,
   "bin": {
-    "repoguard": "dist/cli.js"
+    "feshield": "dist/cli.js"
   },
   "main": "dist/cli.js",
   "files": [
@@ -44,10 +44,10 @@
   "author": "Anway Durge",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/itzanway/ci-guard.git"
+    "url": "git+https://github.com/itzanway/feshield.git"
   },
-  "homepage": "https://github.com/itzanway/ci-guard#readme",
+  "homepage": "https://github.com/itzanway/feshield#readme",
   "bugs": {
-    "url": "https://github.com/itzanway/ci-guard/issues"
+    "url": "https://github.com/itzanway/feshield/issues"
   }
 }

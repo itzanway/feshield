@@ -7,7 +7,7 @@ function esc(s: string): string {
 function link(f: Finding): string {
   const server = process.env.GITHUB_SERVER_URL;
   const repo = process.env.GITHUB_REPOSITORY;
-  const sha = process.env.REPOGUARD_HEAD_SHA;
+  const sha = process.env.FESHIELD_HEAD_SHA;
   const text = `${f.file}:${f.line}`;
   return server && repo && sha ? `[${esc(text)}](${server}/${repo}/blob/${sha}/${encodeURI(f.file)}#L${f.line})` : `\`${text}\``;
 }
@@ -18,7 +18,7 @@ export function formatMarkdown(report: Report, maxRows = 100): string {
   const blocking = report.findings.filter((f) => !f.advisory);
   const advisory = report.findings.filter((f) => f.advisory);
   const out: string[] = [];
-  out.push(`## ${icon} RepoGuard: ${report.gate.status.toUpperCase()}`);
+  out.push(`## ${icon} FeShield: ${report.gate.status.toUpperCase()}`);
   out.push('');
   if (report.gate.reasons.length) out.push(report.gate.reasons.map((r) => `- ${esc(r.trim())}`).join('\n'), '');
   out.push(`| Errors | Warnings | Info | Advisory | Suppressed | Score |`, `|---:|---:|---:|---:|---:|---:|`);
@@ -52,7 +52,7 @@ export function formatMarkdown(report: Report, maxRows = 100): string {
   for (const note of report.notes) out.push(`> ${esc(note)}`);
   out.push(
     '',
-    `<sub>RepoGuard ${report.tool.version} · ${report.filesAnalyzed} files · ${(report.durationMs / 1000).toFixed(1)}s · findings describe consistency with this repository, not who or what wrote the code.</sub>`,
+    `<sub>FeShield ${report.tool.version} · ${report.filesAnalyzed} files · ${(report.durationMs / 1000).toFixed(1)}s · findings describe consistency with this repository, not who or what wrote the code.</sub>`,
   );
   return out.join('\n');
 }

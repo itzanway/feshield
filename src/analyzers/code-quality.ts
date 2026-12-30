@@ -20,7 +20,7 @@ import { TOOLING_FILE } from '../context/packages.js';
 import { globOption, isTestLike, lineText, nodeFinding, option, sourceOf } from './helpers.js';
 
 // ---------------------------------------------------------------------------------------------
-// RG011: error handling
+// FS011: error handling
 // ---------------------------------------------------------------------------------------------
 
 function isConsoleCall(st: ts.Statement): boolean {
@@ -33,7 +33,7 @@ function blockHasComment(block: ts.Block, sf: ts.SourceFile): boolean {
 }
 
 const errorHandling: Rule = {
-  meta: RULE_CATALOG.RG011,
+  meta: RULE_CATALOG.FS011,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file) {
     const sf = sourceOf(file);
@@ -110,7 +110,7 @@ const errorHandling: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG014: complexity
+// FS014: complexity
 // ---------------------------------------------------------------------------------------------
 
 interface Limits {
@@ -137,7 +137,7 @@ function baseMetrics(file: FileUnderCheck): Map<string, ComplexityMetrics> {
 }
 
 const complexityRule: Rule = {
-  meta: RULE_CATALOG.RG014,
+  meta: RULE_CATALOG.FS014,
   appliesTo: (p) => isScriptFile(p) && !isTestLike(p),
   checkFile(file, ctx) {
     if (file.isBaseline) return [];
@@ -184,11 +184,11 @@ const complexityRule: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG015: unsafe types
+// FS015: unsafe types
 // ---------------------------------------------------------------------------------------------
 
 const unsafeTypes: Rule = {
-  meta: RULE_CATALOG.RG015,
+  meta: RULE_CATALOG.FS015,
   appliesTo: (p) => /\.[cm]?tsx?$/.test(p),
   checkFile(file, ctx) {
     const sf = sourceOf(file);
@@ -264,13 +264,13 @@ const unsafeTypes: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG017: dead code (uses the TypeScript checker on the single file; imports are not resolved)
+// FS017: dead code (uses the TypeScript checker on the single file; imports are not resolved)
 // ---------------------------------------------------------------------------------------------
 
 const UNUSED_CODES = new Set([6133, 6192, 6196, 6198, 6205, 7027, 7028]);
 
 export function unusedDiagnostics(filePath: string, content: string): Array<{ line: number; endLine: number; code: number; message: string; name?: string }> {
-  const fileName = `/__repoguard__/${filePath}`;
+  const fileName = `/__feshield__/${filePath}`;
   const sf = ts.createSourceFile(
     fileName,
     content,
@@ -323,7 +323,7 @@ export function unusedDiagnostics(filePath: string, content: string): Array<{ li
 }
 
 const deadCode: Rule = {
-  meta: RULE_CATALOG.RG017,
+  meta: RULE_CATALOG.FS017,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file) {
     const out: RawFinding[] = [];
@@ -346,7 +346,7 @@ const deadCode: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG018: debug artifacts and temporary files
+// FS018: debug artifacts and temporary files
 // ---------------------------------------------------------------------------------------------
 
 const DEBUG_CONSOLE = /^console\.(log|debug|trace|dir|dirxml|table|time|timeEnd|timeLog|count|group|groupCollapsed|groupEnd|profile|profileEnd)$/;
@@ -358,7 +358,7 @@ const TEMP_MARKER =
   /\b(TODO|FIXME|XXX|HACK)\b.*\b(remove|delete|temp|temporary|before (merge|release|commit)|revert)\b|\b(temporary|temp) (fix|hack|workaround|code)\b|\bdo not (merge|commit)\b|\bremove (me|this|before)\b/i;
 
 const debugArtifacts: Rule = {
-  meta: RULE_CATALOG.RG018,
+  meta: RULE_CATALOG.FS018,
   appliesTo: (p) => isScriptFile(p),
   checkFile(file, ctx) {
     const sf = sourceOf(file);

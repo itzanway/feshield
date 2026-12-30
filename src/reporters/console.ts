@@ -19,8 +19,8 @@ export function formatConsole(report: Report, opts: { verbose?: boolean } = {}):
   const out: string[] = [];
   const header =
     report.mode === 'all-files'
-      ? `RepoGuard ${report.tool.version}: auditing all files at ${report.head.slice(0, 12)}`
-      : `RepoGuard ${report.tool.version}: ${report.mergeBase.slice(0, 12)}..${report.head === 'WORKTREE' ? 'working tree' : report.head.slice(0, 12)}`;
+      ? `FeShield ${report.tool.version}: auditing all files at ${report.head.slice(0, 12)}`
+      : `FeShield ${report.tool.version}: ${report.mergeBase.slice(0, 12)}..${report.head === 'WORKTREE' ? 'working tree' : report.head.slice(0, 12)}`;
   out.push(bold(header), '');
   for (const f of report.findings) {
     out.push(`${label(f)} ${f.file}:${f.line}${f.endLine ? `-${f.endLine}` : ''} ${dim(`[${f.ruleName}, ${f.confidence} confidence]`)}`);

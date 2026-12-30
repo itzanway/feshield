@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import type { RepoGuardConfig } from '../core/config.js';
+import type { FeShieldConfig } from '../core/config.js';
 import { INDEX_SCHEMA_VERSION, VERSION } from '../version.js';
 import type { RepoIndex } from './types.js';
 
 const KEEP = 5;
 
 /** Cache key: base SHA, analyzer version, index schema and the configuration that shapes the index. */
-export function indexCacheKey(sha: string, config: RepoGuardConfig): string {
+export function indexCacheKey(sha: string, config: FeShieldConfig): string {
   const relevant = {
     analysis: {
       include: config.analysis.include,

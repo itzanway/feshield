@@ -1,4 +1,4 @@
-import { categoryWeights, type RepoGuardConfig } from './config.js';
+import { categoryWeights, type FeShieldConfig } from './config.js';
 import type { Confidence, Finding, GateResult, Score, Severity } from './types.js';
 
 const SEVERITY_POINTS: Record<Severity, number> = { error: 10, warning: 3, info: 0.5 };
@@ -8,7 +8,7 @@ const CONFIDENCE_FACTOR: Record<Confidence, number> = { high: 1, medium: 0.7, lo
  * Informational score: each finding costs points by severity and confidence (advisory findings
  * half), and each category can cost at most its weight. Weights are configurable and uncalibrated.
  */
-export function computeScore(findings: Finding[], config: RepoGuardConfig): Score {
+export function computeScore(findings: Finding[], config: FeShieldConfig): Score {
   const weights = categoryWeights(config);
   const byCategory: Score['byCategory'] = {};
   for (const [cat, weight] of Object.entries(weights)) byCategory[cat] = { weight, penalty: 0 };
@@ -24,7 +24,7 @@ export function computeScore(findings: Finding[], config: RepoGuardConfig): Scor
   return { total: Math.max(0, Math.round(total)), byCategory, enforced: config.qualityGate.enforceScore };
 }
 
-export function evaluateGate(findings: Finding[], score: Score, config: RepoGuardConfig, analysisProblems: string[]): GateResult {
+export function evaluateGate(findings: Finding[], score: Score, config: FeShieldConfig, analysisProblems: string[]): GateResult {
   const gate = config.qualityGate;
   const reasons: string[] = [];
   if (analysisProblems.length && gate.failOnAnalysisError) {

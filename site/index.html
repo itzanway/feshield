@@ -3,25 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RepoGuard setup</title>
-    <meta name="description" content="Add RepoGuard, a repository-aware pull request check for React, TypeScript and SCSS, to your GitHub repository in two clicks." />
+    <title>FeShield setup</title>
+    <meta name="description" content="Add FeShield, a repository-aware pull request check for React, TypeScript and SCSS, to your GitHub repository in two clicks." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7z' fill='%232563eb'/><path d='m11 16 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="https://github.com/itzanway/ci-guard">
+        <a class="brand" href="https://github.com/itzanway/feshield">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7z" fill="currentColor" /><path d="m11 16 4 4 7-8" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          RepoGuard
+          FeShield
         </a>
-        <nav><a href="https://github.com/itzanway/ci-guard#readme">Docs</a><a href="https://github.com/itzanway/ci-guard/blob/main/docs/rules.md">Rules</a><a href="https://github.com/itzanway/ci-guard">GitHub</a></nav>
+        <nav><a href="https://github.com/itzanway/feshield#readme">Docs</a><a href="https://github.com/itzanway/feshield/blob/main/docs/rules.md">Rules</a><a href="https://github.com/itzanway/feshield">GitHub</a></nav>
       </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <h1>Add RepoGuard to your repository</h1>
+        <h1>Add FeShield to your repository</h1>
         <p>
           A pull request check for React, TypeScript and SCSS projects. It flags changes that don't match how your repository is already built:
           duplicated components and helpers, bypassed shared modules, hardcoded styles, new state libraries, weakened lint or compiler settings, and committed secrets.
@@ -50,7 +50,7 @@
 
           <details>
             <summary>Optional: describe your project</summary>
-            <p class="hint">RepoGuard learns your conventions by itself. These settings make specific checks more precise.</p>
+            <p class="hint">FeShield learns your conventions by itself. These settings make specific checks more precise.</p>
             <label for="apiClient">Shared API client file</label>
             <input id="apiClient" name="apiClient" placeholder="src/services/apiClient.ts" spellcheck="false" />
             <p class="hint">Direct <code>axios</code>/<code>fetch</code> calls outside this file's folder are flagged.</p>
@@ -74,7 +74,7 @@
           <ol class="steps">
             <li>
               <div class="step-head">
-                <span><strong>Workflow</strong> <code>.github/workflows/repoguard.yml</code></span>
+                <span><strong>Workflow</strong> <code>.github/workflows/feshield.yml</code></span>
                 <span class="actions">
                   <button type="button" class="ghost" data-copy="workflow">Copy</button>
                   <a class="button" id="open-workflow" target="_blank" rel="noopener" aria-disabled="true">Create on GitHub ↗</a>
@@ -84,7 +84,7 @@
             </li>
             <li>
               <div class="step-head">
-                <span><strong>Config</strong> <code>.repoguard.yml</code> <em class="tag">optional</em></span>
+                <span><strong>Config</strong> <code>.feshield.yml</code> <em class="tag">optional</em></span>
                 <span class="actions">
                   <button type="button" class="ghost" data-copy="config">Copy</button>
                   <a class="button secondary" id="open-config" target="_blank" rel="noopener" aria-disabled="true">Create on GitHub ↗</a>
@@ -101,9 +101,9 @@
       <section class="card">
         <h2>What happens next</h2>
         <ol class="next">
-          <li><strong>Commit the workflow.</strong> On GitHub, choose <em>Create a new branch and start a pull request</em> to see RepoGuard check that pull request, or commit it straight to the default branch.</li>
+          <li><strong>Commit the workflow.</strong> On GitHub, choose <em>Create a new branch and start a pull request</em> to see FeShield check that pull request, or commit it straight to the default branch.</li>
           <li><strong>Open a pull request.</strong> Findings appear as annotations on the changed lines, with a summary on the run page. Only problems the pull request introduces are reported; existing code isn't.</li>
-          <li><strong>Make it required (optional).</strong> In <a id="rules-link" href="https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository" target="_blank" rel="noopener">Settings → Rules</a>, require the <code>repoguard</code> status check before merging.</li>
+          <li><strong>Make it required (optional).</strong> In <a id="rules-link" href="https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository" target="_blank" rel="noopener">Settings → Rules</a>, require the <code>feshield</code> status check before merging.</li>
         </ol>
         <div class="facts">
           <div><h3>Works with</h3><p><code>.ts .tsx .js .jsx .mjs .cjs</code>, <code>.scss .css</code>, plus <code>package.json</code>, <code>tsconfig</code>, ESLint config and workflows. Secret scanning covers every file.</p></div>
@@ -114,8 +114,8 @@
     </main>
 
     <footer class="wrap foot">
-      <span>RepoGuard by <a href="https://github.com/itzanway">itzanway</a> · MIT licensed</span>
-      <span>RepoGuard checks consistency with your repository. It does not detect AI-written code.</span>
+      <span>FeShield by <a href="https://github.com/itzanway">itzanway</a> · MIT licensed</span>
+      <span>FeShield checks consistency with your repository. It does not detect AI-written code.</span>
     </footer>
 
     <div id="toast" role="status" aria-live="polite"></div>

@@ -18,11 +18,11 @@ function counted(f: ChangedFile): boolean {
 }
 
 // ---------------------------------------------------------------------------------------------
-// RG013: change scope and churn
+// FS013: change scope and churn
 // ---------------------------------------------------------------------------------------------
 
 const changeScope: Rule = {
-  meta: RULE_CATALOG.RG013,
+  meta: RULE_CATALOG.FS013,
   checkChange(ctx) {
     if (ctx.mode === 'all-files') return [];
     const out: RawFinding[] = [];
@@ -93,7 +93,7 @@ const changeScope: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG016: missing tests
+// FS016: missing tests
 // ---------------------------------------------------------------------------------------------
 
 function hasTestFor(p: string, ctx: RuleContext): string | undefined {
@@ -119,9 +119,9 @@ function suggestedTestPath(p: string, ctx: RuleContext): string {
 }
 
 const missingTests: Rule = {
-  meta: RULE_CATALOG.RG016,
+  meta: RULE_CATALOG.FS016,
   checkChange(ctx) {
-    // Whole-repository test coverage is a metric, not a consistency finding; see `repoguard conventions`.
+    // Whole-repository test coverage is a metric, not a consistency finding; see `feshield conventions`.
     if (ctx.mode === 'all-files') return [];
     const t = ctx.index.conventions.tests;
     const minRatio = option(ctx, 'minTestedRatio', 0.3);
@@ -168,7 +168,7 @@ const missingTests: Rule = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// RG023: suppressed checks and weakened policy
+// FS023: suppressed checks and weakened policy
 // ---------------------------------------------------------------------------------------------
 
 const STRICT_FLAGS = [
@@ -308,12 +308,12 @@ function weakenedWorkflow(f: ChangedFile): RawFinding[] {
   const out: RawFinding[] = [];
   const base = f.baseContent ?? '';
   const head = f.headContent ?? '';
-  if (/repoguard|repo-guard/i.test(base) && !/repoguard|repo-guard/i.test(head)) {
+  if (/feshield|feshield/i.test(base) && !/feshield|feshield/i.test(head)) {
     out.push({
       file: f.path,
       line: 1,
       scope: 'change',
-      message: 'Removes the RepoGuard check from the workflow.',
+      message: 'Removes the FeShield check from the workflow.',
       confidence: 'high',
       key: 'workflow-removed',
     });
@@ -337,7 +337,7 @@ function weakenedWorkflow(f: ChangedFile): RawFinding[] {
 }
 
 const weakenedPolicy: Rule = {
-  meta: RULE_CATALOG.RG023,
+  meta: RULE_CATALOG.FS023,
   appliesTo: (p) => isScriptFile(p) || isStyleFile(p),
   checkFile(file) {
     // Suppression comments added in this change.
@@ -352,7 +352,7 @@ const weakenedPolicy: Rule = {
         /\/\*\s*eslint-disable\s*\*\/|\/\/\s*eslint-disable(?!-)\s*$|@ts-nocheck/.test(text) ||
         (/^\s*\/\*\s*eslint-disable\s+[\w@/-]/.test(text) && !/-line|-next-line/.test(text));
       const justified = /--\s*\S{3,}/.test(text);
-      if (/@ts-nocheck/.test(text)) continue; // reported by RG015
+      if (/@ts-nocheck/.test(text)) continue; // reported by FS015
       out.push({
         file: file.path,
         line,
@@ -372,7 +372,7 @@ const weakenedPolicy: Rule = {
         file: file.path,
         line: s.line,
         scope: 'line',
-        message: `RepoGuard suppression ${s.problem}; it is not applied.`,
+        message: `FeShield suppression ${s.problem}; it is not applied.`,
         confidence: 'high',
         severity: 'warning',
         key: `rg-suppress:${lines[s.line - 1]?.trim()}`,

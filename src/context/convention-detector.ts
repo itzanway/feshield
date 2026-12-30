@@ -2,7 +2,7 @@ import path from 'node:path/posix';
 import { classifyPath, isSourceKind, nameCase, rootOf, stem } from './classify.js';
 import type { Conventions, FileKind, ModuleRecord, NameCase, RepoIndex, StyleRecord } from './types.js';
 
-/** Libraries grouped by the concern they own; RG012 flags a second library for the same concern. */
+/** Libraries grouped by the concern they own; FS012 flags a second library for the same concern. */
 export const STATE_LIBRARY_GROUPS: Record<string, string[]> = {
   'client state': [
     'redux',

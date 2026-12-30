@@ -1,8 +1,8 @@
-// Builds the files a repository needs to run RepoGuard. Pure functions, shared by the page and its tests.
+// Builds the files a repository needs to run FeShield. Pure functions, shared by the page and its tests.
 
-export const ACTION_REF = 'itzanway/ci-guard@v1';
-export const WORKFLOW_PATH = '.github/workflows/repoguard.yml';
-export const CONFIG_PATH = '.repoguard.yml';
+export const ACTION_REF = 'itzanway/feshield@v1';
+export const WORKFLOW_PATH = '.github/workflows/feshield.yml';
+export const CONFIG_PATH = '.feshield.yml';
 
 /** Accepts "owner/repo" or a GitHub URL; returns "owner/repo" or undefined. */
 export function parseRepo(input) {
@@ -35,9 +35,9 @@ const lines = (text) =>
 export function workflowYaml(opts) {
   const block = opts.mode !== 'warn';
   const out = [
-    '# RepoGuard: flags pull request changes that are inconsistent with this repository.',
-    '# Docs: https://github.com/itzanway/ci-guard',
-    'name: RepoGuard',
+    '# FeShield: flags pull request changes that are inconsistent with this repository.',
+    '# Docs: https://github.com/itzanway/feshield',
+    'name: FeShield',
     '',
     'on:',
     '  pull_request:',
@@ -47,7 +47,7 @@ export function workflowYaml(opts) {
     '  contents: read',
     '',
     'jobs:',
-    '  repoguard:',
+    '  feshield:',
     '    runs-on: ubuntu-latest',
     '    timeout-minutes: 15',
     '    steps:',
@@ -60,9 +60,9 @@ export function workflowYaml(opts) {
     out.push(
       '      - uses: actions/cache@v4',
       '        with:',
-      '          path: .repoguard-cache',
-      '          key: repoguard-${{ github.event.pull_request.base.sha }}',
-      '          restore-keys: repoguard-',
+      '          path: .feshield-cache',
+      '          key: feshield-${{ github.event.pull_request.base.sha }}',
+      '          restore-keys: feshield-',
     );
   }
   out.push(
@@ -78,8 +78,8 @@ export function workflowYaml(opts) {
       '        if: always()',
       '        uses: actions/upload-artifact@v4',
       '        with:',
-      '          name: repoguard-report',
-      '          path: repoguard-report/',
+      '          name: feshield-report',
+      '          path: feshield-report/',
       '          retention-days: 14',
     );
   }
@@ -88,7 +88,7 @@ export function workflowYaml(opts) {
       '',
       '  # Separate job: the only one with write access, and it never runs pull request code.',
       '  code-scanning:',
-      '    needs: repoguard',
+      '    needs: feshield',
       '    if: always()',
       '    runs-on: ubuntu-latest',
       '    permissions:',
@@ -98,12 +98,12 @@ export function workflowYaml(opts) {
       '    steps:',
       '      - uses: actions/download-artifact@v4',
       '        with:',
-      '          name: repoguard-report',
-      '          path: repoguard-report',
+      '          name: feshield-report',
+      '          path: feshield-report',
       '      - uses: github/codeql-action/upload-sarif@v3',
       '        with:',
-      '          sarif_file: repoguard-report/repoguard.sarif',
-      '          category: repoguard',
+      '          sarif_file: feshield-report/feshield.sarif',
+      '          category: feshield',
     );
   }
   return out.join('\n') + '\n';
@@ -114,7 +114,7 @@ export function workflowYaml(opts) {
  */
 export function configYaml(opts) {
   const out = [
-    '# RepoGuard configuration: https://github.com/itzanway/ci-guard#configuration',
+    '# FeShield configuration: https://github.com/itzanway/feshield#configuration',
     '# CI reads this file from the base branch, so edits take effect after they are merged.',
     'version: 1',
   ];
