@@ -1,0 +1,61 @@
+name: RepoGuard
+description: Repository-aware quality gate that flags changes inconsistent with the repository's own conventions, architecture and reusable code.
+author: itzanway
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  base-sha:
+    description: Base commit of the pull request (github.event.pull_request.base.sha). Defaults to origin/$GITHUB_BASE_REF.
+    required: false
+  head-sha:
+    description: Head commit to check (github.event.pull_request.head.sha). Defaults to HEAD.
+    required: false
+  mode:
+    description: changed-files (default) or all-files to audit the whole repository.
+    required: false
+  config:
+    description: Path to a trusted configuration file on the runner. By default the policy is read from the base commit, so a pull request cannot relax its own checks.
+    required: false
+  org-config:
+    description: Path to organization defaults (for example from a checked-out central policy repository).
+    required: false
+  only:
+    description: Comma-separated rule IDs to run (default all enabled rules).
+    required: false
+  format:
+    description: Report formats.
+    required: false
+    default: github,sarif,json,markdown
+  output-dir:
+    description: Directory for repoguard.json, repoguard.sarif and repoguard.md.
+    required: false
+    default: repoguard-report
+  fail-on-findings:
+    description: Set to "false" for a warning-only rollout. Analysis errors still fail the step.
+    required: false
+    default: 'true'
+  working-directory:
+    description: Repository directory, if not the workspace root.
+    required: false
+
+outputs:
+  status:
+    description: pass, fail or error.
+  score:
+    description: Informational consistency score (0-100).
+  errors:
+    description: Number of blocking errors.
+  warnings:
+    description: Number of blocking warnings.
+  advisory:
+    description: Number of advisory findings.
+  report-dir:
+    description: Absolute path of the report directory.
+  sarif-file:
+    description: Absolute path of the SARIF report.
+
+runs:
+  using: node24
+  main: dist/action.js

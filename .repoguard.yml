@@ -1,0 +1,7 @@
+version: 1
+analysis:
+  ignore:
+    - 'tests/fixtures/**' # deliberately inconsistent code used by the test suite
+rules:
+  RG003: off # no JSX in this repository
+  RG024: off

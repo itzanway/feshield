@@ -1,0 +1,31 @@
+# Copy to .github/workflows/repoguard.yml in a repository that should be checked.
+# Pin actions to reviewed commit SHAs in production (shown here with tags for readability).
+name: Repository Consistency Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  repoguard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the merge base must be available
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .repoguard-cache
+          key: repoguard-${{ github.event.pull_request.base.sha }}
+          restore-keys: repoguard-
+      - uses: itzanway/ci-guard@v1
+        with:
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          # Start in warning-only mode; switch to 'true' once the findings are calibrated.
+          fail-on-findings: 'false'

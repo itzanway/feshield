@@ -1,0 +1,10 @@
+@use '../../styles/tokens' as *;
+
+.dropdown {
+  position: relative;
+}
+
+.menu {
+  padding: $space-1;
+  background: $color-surface;
+}

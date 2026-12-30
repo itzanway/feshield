@@ -1,0 +1,89 @@
+# Central, reusable workflow. Repositories call it with:
+#
+#   jobs:
+#     repoguard:
+#       uses: itzanway/ci-guard/.github/workflows/repoguard-reusable.yml@<reviewed-commit-sha>
+#
+# Make the calling job a required status check (branch protection or an organization ruleset).
+name: RepoGuard (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      fail-on-findings:
+        type: string
+        default: 'true'
+      upload-sarif:
+        type: boolean
+        default: false
+      org-config-repository:
+        description: Optional repository holding the organization policy (owner/name).
+        type: string
+        default: ''
+      org-config-path:
+        type: string
+        default: repoguard/org.yml
+    outputs:
+      status:
+        value: ${{ jobs.check.outputs.status }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      status: ${{ steps.repoguard.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out organization policy
+        if: inputs.org-config-repository != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.org-config-repository }}
+          path: .repoguard-org
+          persist-credentials: false
+      - name: Restore base index cache
+        uses: actions/cache@v4
+        with:
+          path: .repoguard-cache
+          key: repoguard-${{ github.event.pull_request.base.sha || github.sha }}
+          restore-keys: repoguard-
+      - id: repoguard
+        uses: itzanway/ci-guard@v1
+        with:
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
+          org-config: ${{ inputs.org-config-repository != '' && format('.repoguard-org/{0}', inputs.org-config-path) || '' }}
+          fail-on-findings: ${{ inputs.fail-on-findings }}
+      - name: Keep reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repoguard-report
+          path: repoguard-report/
+          retention-days: 14
+
+  # SARIF upload needs security-events: write, so it runs in a separate job that never executes PR code.
+  upload-sarif:
+    if: always() && inputs.upload-sarif && needs.check.result != 'skipped'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: repoguard-report
+          path: repoguard-report
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: repoguard-report/repoguard.sarif
+          category: repoguard

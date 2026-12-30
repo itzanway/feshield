@@ -1,0 +1,15 @@
+# Organization policy, kept in a central repository and passed with --org-config
+# (or the reusable workflow's org-config-repository input). Repositories layer their
+# own .repoguard.yml on top, but cannot disable or downgrade the locked rules.
+version: 1
+locked-rules: [RG019, RG023, RG005]
+rules:
+  RG019: error
+  RG023: error
+quality-gate:
+  fail-on-analysis-error: true
+protected-files:
+  - .repoguard.yml
+  - .github/workflows/**
+  - CODEOWNERS
+  - .github/CODEOWNERS

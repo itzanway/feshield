@@ -1,0 +1,15 @@
+@use '../../styles/tokens' as *;
+
+.button {
+  padding: $space-2 $space-3;
+  border-radius: $radius;
+}
+
+.primary {
+  background: $color-primary;
+  color: $color-surface;
+}
+
+.danger {
+  background: $color-danger;
+}

@@ -1,0 +1,53 @@
+{
+  "name": "repo-guard",
+  "version": "0.1.0",
+  "description": "Repository-aware CI quality gate: flags changes that are inconsistent with the conventions, architecture and reusable code already in the repository.",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "repoguard": "dist/cli.js"
+  },
+  "main": "dist/cli.js",
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run format:check && npm test && npm run build",
+    "format": "prettier --write src tests scripts",
+    "format:check": "prettier --check src tests scripts"
+  },
+  "dependencies": {
+    "picomatch": "^4.0.7",
+    "postcss": "^8.5.35",
+    "postcss-scss": "^4.0.9",
+    "typescript": "~5.9.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/picomatch": "^4.0.3",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "author": "Anway Durge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itzanway/ci-guard.git"
+  },
+  "homepage": "https://github.com/itzanway/ci-guard#readme",
+  "bugs": {
+    "url": "https://github.com/itzanway/ci-guard/issues"
+  }
+}

@@ -1,0 +1,9 @@
+version: 1
+rules:
+  RG003: { severity: error }
+architecture:
+  layers:
+    - { name: components, files: 'src/components/**', may-import: [hooks, utils] }
+    - { name: hooks, files: 'src/hooks/**', may-import: [services, utils] }
+    - { name: services, files: 'src/services/**', may-import: [utils] }
+    - { name: utils, files: 'src/utils/**' }
