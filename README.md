@@ -35,6 +35,11 @@ Requirements: Node 20+, and git with enough history to contain the merge base (`
 
 ## GitHub Actions
 
+**Easiest:** open the [setup page](https://itzanway.github.io/ci-guard/), enter your repository and click
+**Create on GitHub**. GitHub opens with the workflow file filled in, so you only have to commit it.
+
+Or add it by hand:
+
 Copy [docs/examples/repoguard.yml](docs/examples/repoguard.yml) to `.github/workflows/repoguard.yml`:
 
 ```yaml

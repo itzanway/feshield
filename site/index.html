@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepoGuard setup</title>
+    <meta name="description" content="Add RepoGuard, a repository-aware pull request check for React, TypeScript and SCSS, to your GitHub repository in two clicks." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7z' fill='%232563eb'/><path d='m11 16 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="https://github.com/itzanway/ci-guard">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7z" fill="currentColor" /><path d="m11 16 4 4 7-8" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          RepoGuard
+        </a>
+        <nav><a href="https://github.com/itzanway/ci-guard#readme">Docs</a><a href="https://github.com/itzanway/ci-guard/blob/main/docs/rules.md">Rules</a><a href="https://github.com/itzanway/ci-guard">GitHub</a></nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Add RepoGuard to your repository</h1>
+        <p>
+          A pull request check for React, TypeScript and SCSS projects. It flags changes that don't match how your repository is already built:
+          duplicated components and helpers, bypassed shared modules, hardcoded styles, new state libraries, weakened lint or compiler settings, and committed secrets.
+          It runs inside GitHub Actions, and your code never leaves GitHub.
+        </p>
+      </section>
+
+      <div class="grid">
+        <form id="form" class="card" autocomplete="off" novalidate>
+          <h2><span class="num">1</span> Your repository</h2>
+          <label for="repo">Repository</label>
+          <input id="repo" name="repo" placeholder="owner/repo or https://github.com/owner/repo" spellcheck="false" required />
+          <p id="repo-error" class="error" role="alert" hidden>Enter it as owner/repo, for example <code>octocat/hello-world</code>.</p>
+
+          <label for="branch">Default branch</label>
+          <input id="branch" name="branch" value="main" spellcheck="false" required />
+          <p id="branch-error" class="error" role="alert" hidden>Enter a branch name such as <code>main</code>.</p>
+
+          <h2><span class="num">2</span> How strict?</h2>
+          <fieldset class="choices">
+            <legend class="sr-only">Enforcement</legend>
+            <label class="choice"><input type="radio" name="mode" value="warn" checked /><span><strong>Warning-only</strong><small>Comments on the pull request, never blocks. Recommended to start.</small></span></label>
+            <label class="choice"><input type="radio" name="mode" value="errors" /><span><strong>Block on errors</strong><small>Fails the check for errors such as secrets, layer violations and weakened checks.</small></span></label>
+            <label class="choice"><input type="radio" name="mode" value="strict" /><span><strong>Strict</strong><small>Warnings fail the check too.</small></span></label>
+          </fieldset>
+
+          <details>
+            <summary>Optional: describe your project</summary>
+            <p class="hint">RepoGuard learns your conventions by itself. These settings make specific checks more precise.</p>
+            <label for="apiClient">Shared API client file</label>
+            <input id="apiClient" name="apiClient" placeholder="src/services/apiClient.ts" spellcheck="false" />
+            <p class="hint">Direct <code>axios</code>/<code>fetch</code> calls outside this file's folder are flagged.</p>
+            <label for="tokens">Design token files</label>
+            <input id="tokens" name="tokens" placeholder="src/styles/tokens/**" spellcheck="false" />
+            <label for="ignore">Paths to ignore (comma separated)</label>
+            <input id="ignore" name="ignore" placeholder="src/legacy/**, src/generated/**" spellcheck="false" />
+            <label class="check"><input type="checkbox" name="layers" /> Add example layering rules (components → hooks → services → utils)</label>
+          </details>
+
+          <details>
+            <summary>Optional: workflow extras</summary>
+            <label class="check"><input type="checkbox" name="cache" checked /> Cache the base-branch index (faster runs)</label>
+            <label class="check"><input type="checkbox" name="keepReports" /> Keep JSON/SARIF/Markdown reports as a run artifact</label>
+            <label class="check"><input type="checkbox" name="codeScanning" /> Show findings in the Security → Code scanning tab <small>(public repos, or private repos with GitHub Advanced Security)</small></label>
+          </details>
+        </form>
+
+        <section class="card output" aria-labelledby="out-title">
+          <h2 id="out-title"><span class="num">3</span> Create the files</h2>
+          <ol class="steps">
+            <li>
+              <div class="step-head">
+                <span><strong>Workflow</strong> <code>.github/workflows/repoguard.yml</code></span>
+                <span class="actions">
+                  <button type="button" class="ghost" data-copy="workflow">Copy</button>
+                  <a class="button" id="open-workflow" target="_blank" rel="noopener" aria-disabled="true">Create on GitHub ↗</a>
+                </span>
+              </div>
+              <pre><code id="workflow"></code></pre>
+            </li>
+            <li>
+              <div class="step-head">
+                <span><strong>Config</strong> <code>.repoguard.yml</code> <em class="tag">optional</em></span>
+                <span class="actions">
+                  <button type="button" class="ghost" data-copy="config">Copy</button>
+                  <a class="button secondary" id="open-config" target="_blank" rel="noopener" aria-disabled="true">Create on GitHub ↗</a>
+                </span>
+              </div>
+              <pre><code id="config"></code></pre>
+              <p class="hint">Commit the config straight to <span class="branch-name">main</span>. Pull requests are always checked against the default branch's config.</p>
+            </li>
+          </ol>
+          <p class="hint center" id="needs-repo">Enter your repository to enable the GitHub buttons.</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>What happens next</h2>
+        <ol class="next">
+          <li><strong>Commit the workflow.</strong> On GitHub, choose <em>Create a new branch and start a pull request</em> to see RepoGuard check that pull request, or commit it straight to the default branch.</li>
+          <li><strong>Open a pull request.</strong> Findings appear as annotations on the changed lines, with a summary on the run page. Only problems the pull request introduces are reported; existing code isn't.</li>
+          <li><strong>Make it required (optional).</strong> In <a id="rules-link" href="https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository" target="_blank" rel="noopener">Settings → Rules</a>, require the <code>repoguard</code> status check before merging.</li>
+        </ol>
+        <div class="facts">
+          <div><h3>Works with</h3><p><code>.ts .tsx .js .jsx .mjs .cjs</code>, <code>.scss .css</code>, plus <code>package.json</code>, <code>tsconfig</code>, ESLint config and workflows. Secret scanning covers every file.</p></div>
+          <div><h3>Free</h3><p>Runs on GitHub's standard Linux runners: free for public repositories, and included in the Actions minutes for private ones.</p></div>
+          <div><h3>Private</h3><p>Read-only permissions, no external services, no telemetry. Secrets are redacted in every report.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>RepoGuard by <a href="https://github.com/itzanway">itzanway</a> · MIT licensed</span>
+      <span>RepoGuard checks consistency with your repository. It does not detect AI-written code.</span>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
